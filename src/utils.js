@@ -2,6 +2,8 @@
  * Utility functions for CFL Commute Card
  */
 
+import { html } from 'lit';
+
 /**
  * Format ISO time string or HH:MM to HH:MM
  * @param {string} timeStr - ISO time string or already formatted HH:MM
@@ -157,15 +159,15 @@ export function filterOriginCallingPoint(points, origin, destination) {
  * Format calling points into lines for scrolling display
  * @param {Array} points - Array of station names
  * @param {number} perLine - Stations per line (default 3)
- * @returns {string} HTML string with lines separated by <br>
+ * @returns {Array} Lit templates, one <div> per line (names are escaped by lit)
  */
 export function formatCallingPointsLines(points, perLine = 3) {
-  if (!points || points.length === 0) return ''
+  if (!points || points.length === 0) return []
   const lines = []
   for (let i = 0; i < points.length; i += perLine) {
     lines.push(points.slice(i, i + perLine).join(' • '))
   }
-  return lines.map(l => `<div>${l}</div>`).join('')
+  return lines.map(l => html`<div>${l}</div>`)
 }
 
 /**

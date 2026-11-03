@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert'
-import { filterOriginCallingPoint } from '../src/utils.js'
+import { filterOriginCallingPoint, formatCallingPointsLines } from '../src/utils.js'
 
 let passed = 0
 let failed = 0
@@ -149,6 +149,25 @@ test('no destination passed skips destination filtering', () => {
     'Luxembourg'
   )
   assert.deepEqual(result, ['Mersch', 'Ettelbruck', 'Diekirch'])
+})
+
+console.log('\nformatCallingPointsLines\n')
+
+test('groups points into lines of three', () => {
+  const lines = formatCallingPointsLines(['A', 'B', 'C', 'D'])
+  assert.equal(lines.length, 2)
+  assert.deepEqual(lines.map(l => l.values), [['A • B • C'], ['D']])
+})
+
+test('returns no lines for empty points', () => {
+  assert.deepEqual(formatCallingPointsLines([]), [])
+})
+
+test('station names are interpolated, never part of the markup', () => {
+  const payload = '<img src=x onerror=alert(1)>'
+  const [line] = formatCallingPointsLines([payload])
+  assert.deepEqual(line.values, [payload])
+  assert.ok(!line.strings.join('').includes('<img'))
 })
 
 console.log(`\n${passed} passed, ${failed} failed`)

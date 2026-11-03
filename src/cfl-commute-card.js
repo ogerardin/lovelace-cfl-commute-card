@@ -1,5 +1,4 @@
 import { LitElement, html } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { styles } from './styles.js';
 import {
   formatTime,
@@ -16,7 +15,7 @@ import {
 import './editor.js';
 
 console.info(
-  '%c CFL-COMMUTE-CARD \n%c Version 2.8.1 ',
+  '%c CFL-COMMUTE-CARD \n%c Version 2.8.2 ',
   'color: cyan; font-weight: bold; background: black',
   'color: white; font-weight: bold; background: dimgray',
 );
@@ -719,7 +718,7 @@ class CflCommuteCard extends LitElement {
             <div class="calling-points-zone">
               <div class="calling-points-scroll">
                 ${callingPoints.length > 0
-                  ? unsafeHTML(formatCallingPointsLines(callingPoints))
+                  ? formatCallingPointsLines(callingPoints)
                   : html`<span style="visibility:hidden">—</span>`}
               </div>
             </div>
