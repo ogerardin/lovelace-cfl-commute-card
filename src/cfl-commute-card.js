@@ -3,6 +3,7 @@ import { styles } from './styles.js';
 import {
   formatTime,
   getStatusClass,
+  getDisruptionReason,
   formatCallingPointsLines,
   filterOriginCallingPoint,
   filterTrains,
@@ -534,6 +535,10 @@ class CflCommuteCard extends LitElement {
         delay_reason: entity.attributes.delay_reason ||
                      entity.attributes.reason ||
                      entity.attributes['Delay reason'] || '',
+        cancel_reason: entity.attributes.cancel_reason ||
+                      entity.attributes.cancellation_reason ||
+                      entity.attributes['Cancel reason'] ||
+                      entity.attributes['Cancellation reason'] || '',
         calling_points: callingPoints,
         journey_duration: entity.attributes.journey_duration ||
                          entity.attributes.duration || '',
@@ -725,8 +730,8 @@ class CflCommuteCard extends LitElement {
           ` : html`
             <div class="calling-points-zone"></div>
           `}
-          ${!train.is_cancelled && train.delay_reason ? html`
-            <span class="delay-reason">${train.delay_reason}</span>
+          ${getDisruptionReason(train) ? html`
+            <span class="delay-reason">${getDisruptionReason(train)}</span>
           ` : ''}
         </div>
 

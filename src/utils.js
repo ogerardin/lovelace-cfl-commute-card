@@ -208,6 +208,12 @@ export function getTrainNumber(train) {
   return '';
 }
 
+export function getDisruptionReason(train) {
+  if (!train) return '';
+  if (train.is_cancelled) return train.cancel_reason || train.delay_reason || '';
+  return train.delay_reason || '';
+}
+
 /**
  * Get CSS class for a reliability percentage value
  * @param {number|null} pct - On-time percentage (0-100) or null
