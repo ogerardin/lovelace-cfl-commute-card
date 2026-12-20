@@ -40,9 +40,17 @@ class CflCommuteCardEditor extends LitElement {
         gap: 8px;
       }
 
-      ha-formfield {
-        display: block;
+      .switch-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
         padding: 8px 0;
+      }
+
+      .switch-label {
+        flex: 1;
+        cursor: pointer;
+        color: var(--primary-text-color);
       }
 
       .info {
@@ -120,6 +128,10 @@ class CflCommuteCardEditor extends LitElement {
     return this._hass;
   }
 
+  _labelClicked(e) {
+    e.currentTarget.parentElement?.querySelector('ha-switch')?.click();
+  }
+
   _filterSummaryEntities(entity) {
     const entityInfo = this._hass.states[entity.entity_id];
     if (entityInfo?.attributes?.integration === 'cfl_commute') {
@@ -174,30 +186,33 @@ class CflCommuteCardEditor extends LitElement {
         </div>
 
         <div class="switches">
-          <ha-formfield label="Show Route">
+          <div class="switch-row">
             <ha-switch
               .checked=${this._config.show_route !== false}
               @change=${this._toggleChanged('show_route')}
             ></ha-switch>
-          </ha-formfield>
+            <span class="switch-label" @click=${this._labelClicked}>Show Route</span>
+          </div>
         </div>
 
         <div class="section-header">Filtering</div>
 
         <div class="switches">
-          <ha-formfield label="Hide On-Time Trains">
+          <div class="switch-row">
             <ha-switch
               .checked=${this._config.hide_on_time_trains === true}
               @change=${this._toggleChanged('hide_on_time_trains')}
             ></ha-switch>
-          </ha-formfield>
+            <span class="switch-label" @click=${this._labelClicked}>Hide On-Time Trains</span>
+          </div>
 
-          <ha-formfield label="Only Show When Disrupted">
+          <div class="switch-row">
             <ha-switch
               .checked=${this._config.only_show_disrupted === true}
               @change=${this._toggleChanged('only_show_disrupted')}
             ></ha-switch>
-          </ha-formfield>
+            <span class="switch-label" @click=${this._labelClicked}>Only Show When Disrupted</span>
+          </div>
         </div>
 
         <div class="option">
@@ -214,19 +229,21 @@ class CflCommuteCardEditor extends LitElement {
         <div class="section-header">Advanced</div>
 
         <div class="switches">
-          <ha-formfield label="Auto Refresh">
+          <div class="switch-row">
             <ha-switch
               .checked=${this._config.auto_refresh !== false}
               @change=${this._toggleChanged('auto_refresh')}
             ></ha-switch>
-          </ha-formfield>
+            <span class="switch-label" @click=${this._labelClicked}>Auto Refresh</span>
+          </div>
 
-          <ha-formfield label="Show History Panel">
+          <div class="switch-row">
             <ha-switch
               .checked=${this._config.show_history_panel === true}
               @change=${this._toggleChanged('show_history_panel')}
             ></ha-switch>
-          </ha-formfield>
+            <span class="switch-label" @click=${this._labelClicked}>Show History Panel</span>
+          </div>
         </div>
 
         ${this._config.show_history_panel ? html`
